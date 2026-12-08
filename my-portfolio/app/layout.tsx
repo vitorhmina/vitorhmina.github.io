@@ -12,7 +12,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: 'Vítor Mina - Portfolio',
-  description: 'Vítor Mina - Portfolio',
+  description: 'Vítor Mina, backend developer working with Java and Spring Boot: projects, experience and CV.',
   icons: {
     icon: '/favicon.png',
     shortcut: '/favicon.png',

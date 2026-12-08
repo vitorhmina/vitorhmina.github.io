@@ -34,8 +34,8 @@ export default function Home() {
     { name: 'PostgreSQL' },
     { name: 'Kafka' },
     { name: 'Docker' },
-    { name: 'Node.js' },
-    { name: 'C' },
+    { name: 'RabbitMQ' },
+    { name: 'TypeScript' },
   ]
 
   const projects: Project[] = projectsData
@@ -89,8 +89,8 @@ export default function Home() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mt-6 max-w-2xl text-muted-foreground text-lg md:text-xl leading-relaxed"
           >
-            Building scalable systems and extracting insights from complex data
-            to solve real-world problems.
+            Backend developer working with Java and Spring Boot, doing an MSc in
+            Informatics Engineering at the University of Minho.
           </motion.h2>
 
           <motion.div
@@ -130,7 +130,7 @@ export default function Home() {
             </a>
 
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/v%C3%ADtor-mina/"
               className="hover:text-foreground transition-colors"
             >
               <FaLinkedin className="w-5 h-5" />
@@ -174,22 +174,15 @@ export default function Home() {
 
             <div className="mt-6 space-y-4 text-muted-foreground text-base md:text-lg leading-relaxed">
               <p>
-                Hi, I'm Vítor Mina, a software engineer focused on backend
-                development with Java and Spring Boot. I enjoy building scalable
-                systems and working with distributed architectures, including
-                message-driven communication and data processing pipelines.
+                Hi, I'm Vítor Mina. I'm doing an MSc in Informatics Engineering
+                at the University of Minho, after a BSc in Computer Engineering
+                in Viana do Castelo. I want to work on backend systems, mostly
+                with Java and Spring Boot.
               </p>
 
               <p>
-                I have hands-on experience developing microservices, integrating
-                APIs, and working with technologies like Kafka, RabbitMQ, and
-                Docker to build reliable and maintainable systems.
-              </p>
-
-              <p>
-                I'm actively looking for opportunities where I can contribute to
-                real-world backend systems, continue learning from experienced
-                engineers, and grow as a developer.
+                I'm looking for a junior backend role where I can learn from
+                experienced engineers.
               </p>
             </div>
           </motion.div>
@@ -235,8 +228,7 @@ export default function Home() {
             </h2>
 
             <p className="mt-4 text-muted-foreground text-base md:text-lg leading-relaxed">
-              A collection of projects that showcase my skills in software
-              engineering and data science.
+              Coursework and personal projects, mostly backend.
             </p>
           </motion.div>
 
@@ -248,7 +240,7 @@ export default function Home() {
             className="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
           >
             <div className="flex gap-2 flex-wrap">
-              {['All', 'Web Development', 'Data/ML', 'Mobile'].map((cat) => (
+              {['All', 'Backend', 'Web', 'Mobile'].map((cat) => (
                 <button
                   key={cat}
                   onClick={() => {
@@ -491,7 +483,43 @@ export default function Home() {
             className="mt-10 p-6 rounded-xl bg-background hover:bg-muted dark:hover:bg-white/10"
           >
             <div className="flex justify-between items-center">
-              <h4 className="text-lg font-semibold">BSc Computer Science</h4>
+              <h4 className="text-lg font-semibold">
+                MSc Informatics Engineering
+              </h4>
+              <span className="text-xs text-muted-foreground">
+                2026 - 2028 (expected)
+              </span>
+            </div>
+
+            <div className="mt-2 flex gap-4 text-xs text-muted-foreground items-center">
+              <span className="flex items-center gap-1">
+                <Building2 className="w-4 h-4" />
+                University of Minho
+              </span>
+
+              <span className="flex items-center gap-1">
+                <MapPin className="w-4 h-4" />
+                Braga, Portugal
+              </span>
+            </div>
+
+            <p className="mt-3 text-sm text-muted-foreground">
+              Specialisation profiles in Language Engineering and Internet
+              Engineering. Courses include Parallel Computing, Cloud Computing
+              Applications and Services, Network Services Engineering, and
+              Software Requirements and Architectures.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: -60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: false, amount: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="mt-6 p-6 rounded-xl bg-background hover:bg-muted dark:hover:bg-white/10"
+          >
+            <div className="flex justify-between items-center">
+              <h4 className="text-lg font-semibold">BSc Computer Engineering</h4>
               <span className="text-xs text-muted-foreground">2021 - 2024</span>
             </div>
 
@@ -508,10 +536,8 @@ export default function Home() {
             </div>
 
             <p className="mt-3 text-sm text-muted-foreground">
-              Built a strong foundation in computer science, focusing on
-              algorithms, data structures, databases, and software engineering
-              principles, with practical experience in full-stack development
-              and system design.
+              Included a curricular internship at ProActive Solutions Portugal
+              in the final year.
             </p>
           </motion.div>
         </div>
@@ -534,8 +560,8 @@ export default function Home() {
           <h2 className="text-4xl font-light mb-8">Let's Work Together</h2>
 
           <p className="mt-4 text-white/70 text-base md:text-lg leading-relaxed">
-            I'm always interested in new opportunities and challenging projects.
-            Let's discuss how we can build something great together.
+            I'm looking for a junior backend role. Email is the quickest way to
+            reach me, and my CV has the details.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -553,7 +579,7 @@ export default function Home() {
             </a>
 
             <a
-              href="/CV-ENG.PDF"
+              href="/CV-ENG.pdf"
               download
               className="
                 px-6 py-3 text-sm rounded-md border
@@ -563,6 +589,19 @@ export default function Home() {
             >
               <Download className="w-4 h-4" />
               Download Resume
+            </a>
+
+            <a
+              href="/CV-PT.pdf"
+              download
+              className="
+                px-6 py-3 text-sm rounded-md border
+                hover:bg-muted transition dark:border-white
+                flex items-center gap-2 dark:hover:bg-white/10
+              "
+            >
+              <Download className="w-4 h-4" />
+              CV em português
             </a>
           </div>
 
@@ -576,7 +615,7 @@ export default function Home() {
             </a>
 
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/v%C3%ADtor-mina/"
               target="_blank"
               className="hover:text-foreground transition-colors"
             >

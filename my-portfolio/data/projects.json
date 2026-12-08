@@ -1,111 +1,57 @@
 [
   {
     "id": 1,
-    "title": "Pet Clinic Management System",
-    "description": "Scalable backend system built with microservices architecture to manage business operations, authentication, and service communication.",
-    "tech": [
-      "Java",
-      "Spring Boot",
-      "Kafka",
-      "Keycloak",
-      "Docker",
-      "MySQL",
-      "MongoDB"
-    ],
-    "category": "Web Development",
-    "year": "2025",
-    "status": "Research",
-    "githubUrl": "https://github.com/vitorhmina/vet-clinic-microservices-spring"
-  },
-  {
-    "id": 2,
-    "title": "Patient Management Microservices System",
-    "description": "Distributed microservices system for managing patients, appointments, billing, and analytics using event-driven architecture with Kafka and CQRS-style read optimization.",
-    "tech": [
-      "Java",
-      "Spring Boot",
-      "Kafka",
-      "gRPC",
-      "Redis",
-      "PostgreSQL",
-      "Docker",
-      "Prometheus",
-      "Grafana"
-    ],
-    "category": "Web Development",
+    "title": "Patient Management",
+    "description": "Six Spring Boot services behind a Spring Cloud Gateway. Billing is called over gRPC with a time limit, a circuit breaker and a Kafka fallback, and events go through an outbox so none are lost. Every service has integration tests with Testcontainers, run in GitHub Actions, and the system is monitored with OpenTelemetry, Prometheus, Grafana, Tempo and Loki.",
+    "tech": ["Java", "Spring Boot", "Kafka", "gRPC", "Redis", "PostgreSQL", "Docker"],
+    "category": "Backend",
     "year": "2026",
-    "status": "Research",
     "githubUrl": "https://github.com/vitorhmina/patient-management"
   },
   {
-    "id": 3,
-    "title": "Systems Integration Platform",
-    "description": "Data processing system that automates ingestion, transformation, and storage of structured data for efficient querying and integration.",
-    "tech": ["Python", "PostgreSQL", "RabbitMQ", "Docker"],
-    "category": "Web Development",
+    "id": 2,
+    "title": "Wine Reviews Pipeline",
+    "description": "Imports 130,000 wine reviews from CSV into PostgreSQL and moves them through RabbitMQ into a NestJS API, with retries, a dead-letter queue and imports that can safely run twice. A worker adds map coordinates with PostGIS, and REST, GraphQL and XML-RPC APIs feed three React apps, one of them a map. Course project, built in a pair.",
+    "tech": ["Python", "Go", "NestJS", "RabbitMQ", "PostgreSQL", "PostGIS", "React", "Docker"],
+    "category": "Web",
     "year": "2024",
-    "status": "Research",
-    "githubUrl": "https://github.com/vitorhmina/systems-integration-tp"
+    "githubUrl": "https://github.com/vitorhmina/wine-reviews-pipeline"
+  },
+  {
+    "id": 3,
+    "title": "PictuRAS",
+    "description": "Image and video editing platform that students at the University of Minho extend every year. My part: the video worker split into one service per processing stage, at-least-once delivery over RabbitMQ with fault-injection tests, recovery of interrupted processing, and editing that carries on in the background across page reloads.",
+    "tech": ["TypeScript", "Python", "RabbitMQ", "Docker"],
+    "category": "Web",
+    "year": "2026",
+    "githubUrl": "https://github.com/vitorhmina/picturas-27"
   },
   {
     "id": 4,
-    "title": "TaskMaster Mobile App",
-    "description": "Mobile application for managing tasks and projects with real-time data synchronization and a custom backend API.",
-    "tech": ["Kotlin", "JavaScript", "PostgreSQL"],
+    "title": "TaskMaster",
+    "description": "Android app for planning projects and tasks, with admin, project manager and user roles. The app was built by a group of three; I wrote the API, which checks what each role may do and runs on Vercel. The APK is in the release, and the README has demo accounts to try it.",
+    "tech": ["Kotlin", "Retrofit", "Node.js", "Express", "Prisma", "PostgreSQL"],
     "category": "Mobile",
     "year": "2024",
-    "status": "Research",
-    "githubUrl": "https://github.com/vitorhmina/TaskMaster"
+    "githubUrl": "https://github.com/vitorhmina/TaskMaster",
+    "liveUrl": "https://github.com/vitorhmina/TaskMaster/releases/latest"
   },
   {
     "id": 5,
-    "title": "Earthquake Data Analysis and Prediction System",
-    "description": "Built a data pipeline and applied multiple machine learning models (regression, classification, clustering, and neural networks) to analyze and predict seismic data, enabling comparison of model performance across different approaches.",
-    "tech": ["Python", "Pandas", "Scikit-learn", "TensorFlow"],
-    "category": "Data/ML",
+    "title": "FileQuotaControl",
+    "description": "File storage for companies: folders, tags, archiving and share links, with storage quotas and admin and user roles. Group project; it runs with Docker Compose.",
+    "tech": ["Groovy", "Grails", "Angular", "MariaDB", "Docker"],
+    "category": "Web",
     "year": "2024",
-    "status": "Research",
-    "githubUrl": ""
-  },
-  {
-    "id": 6,
-    "title": "Twitter Sentiment Analysis System",
-    "description": "Developed a text classification pipeline to analyze and predict sentiment from large-scale Twitter data, including data preprocessing, feature extraction, and model training.",
-    "tech": ["Python", "Pandas", "Scikit-learn", "TensorFlow"],
-    "category": "Data/ML",
-    "year": "2024",
-    "status": "Research",
-    "githubUrl": ""
-  },
-  {
-    "id": 7,
-    "title": "File Management System",
-    "description": "Web-based platform developed to streamline document organization and secure file sharing in a business environment.",
-    "tech": ["Java", "Angular", "MariaDB"],
-    "category": "Web Development",
-    "year": "2024",
-    "status": "Research",
     "githubUrl": "https://github.com/vitorhmina/FileQuotaControl"
   },
   {
-    "id": 8,
-    "title": "Url Shortener",
-    "description": "Developed a text classification pipeline to analyze and predict sentiment from large-scale Twitter data, including data preprocessing, feature extraction, and model training.",
-    "tech": ["JavaScript", "React", "HTML", "CSS"],
-    "category": "Web Development",
-    "year": "2025",
-    "status": "Live",
-    "githubUrl": "",
-    "liveUrl": "https://url-shortener-frontend-oh0b72fl4-spartans-projects-6bf12660.vercel.app/"
-  },
-  {
-    "id": 9,
-    "title": "SpendWise – Expense Management System",
-    "description": "Developed a web-based system for managing and analyzing personal expenses, featuring real-time aggregation of financial data across daily, weekly, and monthly periods.",
-    "tech": ["PHP", "MySQL", "Bootstrap"],
-    "category": "Web Development",
+    "id": 6,
+    "title": "Pet Clinic",
+    "description": "My first microservices project: Spring Boot services for pets, appointments, medical records and notifications, with Keycloak login, Kafka messaging, Eureka service discovery, Resilience4j circuit breakers, and Prometheus, Grafana, Loki and Tempo for monitoring.",
+    "tech": ["Java", "Spring Boot", "Kafka", "Keycloak", "MongoDB", "MySQL", "Docker"],
+    "category": "Backend",
     "year": "2024",
-    "status": "Research",
-    "githubUrl": "https://github.com/vitorhmina/SpendWise"
+    "githubUrl": "https://github.com/vitorhmina/vet-clinic-microservices-spring"
   }
 ]

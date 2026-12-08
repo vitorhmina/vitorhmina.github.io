@@ -5,7 +5,6 @@ export interface Project {
   tech: string[]
   category: string
   year: string
-  status: string
   githubUrl?: string
   liveUrl?: string
 }

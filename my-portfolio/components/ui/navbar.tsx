@@ -75,7 +75,7 @@ export function Navbar() {
         <div className="flex items-center gap-2 md:gap-4">
           <ThemeToggle />
 
-          <a href="/CV-ENG.PDF" download>
+          <a href="/CV-ENG.pdf" download>
             <Button
               variant="ghost"
               size="sm"
@@ -130,10 +130,12 @@ export function Navbar() {
             Contact
           </button>
 
-          <Button variant="outline" className="mt-2 flex items-center gap-2">
-            <Download className="w-4 h-4" />
-            Resume
-          </Button>
+          <a href="/CV-ENG.pdf" download>
+            <Button variant="outline" className="mt-2 flex items-center gap-2">
+              <Download className="w-4 h-4" />
+              Resume
+            </Button>
+          </a>
         </div>
       </div>
     </header>
