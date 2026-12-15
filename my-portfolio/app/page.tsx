@@ -310,10 +310,6 @@ export default function Home() {
                     {project.description}
                   </p>
 
-                  {project.result && (
-                    <p className="mt-3 text-sm font-medium">{project.result}</p>
-                  )}
-
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.tech.map((tech) => (
                       <span
