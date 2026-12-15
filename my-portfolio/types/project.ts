@@ -6,8 +6,6 @@ export interface Project {
   tech: string[]
   category: string
   year: string
-  image?: string
-  imageAlt?: string
   githubUrl?: string
   liveUrl?: string
 }

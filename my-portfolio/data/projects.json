@@ -6,8 +6,6 @@
     "tech": ["Java", "Spring Boot", "Kafka", "gRPC", "Redis", "PostgreSQL", "Docker"],
     "category": "Backend",
     "year": "2026",
-    "image": "/projects/patient-management.webp",
-    "imageAlt": "Grafana dashboard with requests, response times and memory for each service",
     "githubUrl": "https://github.com/vitorhmina/patient-management"
   },
   {
@@ -18,8 +16,6 @@
     "tech": ["Python", "TCP", "UDP", "CORE", "Linux"],
     "category": "Networks",
     "year": "2026",
-    "image": "/projects/ott-overlay-streaming.webp",
-    "imageAlt": "Video player window showing one of the streams",
     "githubUrl": "https://github.com/vitorhmina/ott-overlay-streaming"
   },
   {
@@ -30,8 +26,6 @@
     "tech": ["Python", "Go", "NestJS", "RabbitMQ", "PostgreSQL", "PostGIS", "React", "Docker"],
     "category": "Web",
     "year": "2024",
-    "image": "/projects/wine-reviews-pipeline.webp",
-    "imageAlt": "Map of the world with a marker on each wine province",
     "githubUrl": "https://github.com/vitorhmina/wine-reviews-pipeline"
   },
   {
@@ -41,8 +35,6 @@
     "tech": ["Kotlin", "Retrofit", "Node.js", "Express", "Prisma", "PostgreSQL"],
     "category": "Mobile",
     "year": "2024",
-    "image": "/projects/taskmaster.webp",
-    "imageAlt": "Two app screens: the list of projects and the team of a task",
     "githubUrl": "https://github.com/vitorhmina/TaskMaster",
     "liveUrl": "https://github.com/vitorhmina/TaskMaster/releases/latest"
   },
@@ -53,8 +45,6 @@
     "tech": ["Groovy", "Grails", "Angular", "MariaDB", "Docker"],
     "category": "Web",
     "year": "2024",
-    "image": "/projects/filequotacontrol.webp",
-    "imageAlt": "A company's folders and files, with tags",
     "githubUrl": "https://github.com/vitorhmina/FileQuotaControl"
   },
   {
