@@ -294,15 +294,6 @@ export default function Home() {
                 "
               >
                 <div className="transition duration-200 group-hover:blur-sm text-left max-w-[42rem]">
-                  {project.image && (
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt ?? ''}
-                      loading="lazy"
-                      className="mb-5 w-full aspect-video object-cover rounded-lg border border-border"
-                    />
-                  )}
-
                   <div className="flex items-start justify-between">
                     <h3 className="text-lg font-semibold">{project.title}</h3>
                     <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground" />
