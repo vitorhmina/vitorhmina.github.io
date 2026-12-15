@@ -240,7 +240,7 @@ export default function Home() {
             className="mt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
           >
             <div className="flex gap-2 flex-wrap">
-              {['All', 'Backend', 'Web', 'Mobile'].map((cat) => (
+              {['All', 'Backend', 'Networks', 'Web', 'Mobile'].map((cat) => (
                 <button
                   key={cat}
                   onClick={() => {
@@ -294,6 +294,15 @@ export default function Home() {
                 "
               >
                 <div className="transition duration-200 group-hover:blur-sm text-left max-w-[42rem]">
+                  {project.image && (
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt ?? ''}
+                      loading="lazy"
+                      className="mb-5 w-full aspect-video object-cover rounded-lg border border-border"
+                    />
+                  )}
+
                   <div className="flex items-start justify-between">
                     <h3 className="text-lg font-semibold">{project.title}</h3>
                     <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground" />
@@ -309,6 +318,10 @@ export default function Home() {
                   <p className="mt-3 text-sm text-muted-foreground">
                     {project.description}
                   </p>
+
+                  {project.result && (
+                    <p className="mt-3 text-sm font-medium">{project.result}</p>
+                  )}
 
                   <div className="mt-4 flex flex-wrap gap-2">
                     {project.tech.map((tech) => (
@@ -385,7 +398,10 @@ export default function Home() {
             className="mt-10 flex items-center justify-center gap-4"
           >
             <button
-              onClick={() => setPage((p) => Math.max(p - 1, 1))}
+              onClick={() => {
+                setPage((p) => Math.max(p - 1, 1))
+                scrollToSection('work')
+              }}
               disabled={page === 1}
               className="p-2 rounded-md border text-muted-foreground hover:bg-white hover:text-black dark:hover:bg-white dark:hover:text-black transition disabled:opacity-40 disabled:cursor-not-allowed"
             >
@@ -397,7 +413,10 @@ export default function Home() {
             </span>
 
             <button
-              onClick={() => setPage((p) => Math.min(p + 1, totalPages))}
+              onClick={() => {
+                setPage((p) => Math.min(p + 1, totalPages))
+                scrollToSection('work')
+              }}
               disabled={page === totalPages}
               className="p-2 rounded-md border text-muted-foreground hover:bg-white hover:text-black dark:hover:bg-white dark:hover:text-black transition disabled:opacity-40 disabled:cursor-not-allowed"
             >
