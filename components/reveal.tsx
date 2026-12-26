@@ -1,0 +1,24 @@
+'use client'
+
+import { motion } from 'framer-motion'
+
+// Fades its content in the first time it's scrolled into view
+export function Reveal({
+  children,
+  className,
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.6 }}
+    >
+      {children}
+    </motion.div>
+  )
+}

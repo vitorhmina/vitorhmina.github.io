@@ -1,0 +1,100 @@
+[
+  {
+    "title": "Patient Management",
+    "description": "Six Spring Boot services behind a Spring Cloud Gateway. Billing is called over gRPC with a time limit, a circuit breaker and a Kafka fallback, and events go through an outbox so none are lost. Every service has integration tests with Testcontainers, run in GitHub Actions, and the system is monitored with OpenTelemetry, Prometheus, Grafana, Tempo and Loki.",
+    "tech": [
+      "Java",
+      "Spring Boot",
+      "Kafka",
+      "gRPC",
+      "Redis",
+      "PostgreSQL",
+      "Docker"
+    ],
+    "category": "Backend",
+    "year": "2026",
+    "githubUrl": "https://github.com/vitorhmina/patient-management"
+  },
+  {
+    "title": "Molecular Dynamics on a Supercomputer",
+    "description": "A Lennard-Jones simulation of 5000 argon atoms, made faster on the Deucalion supercomputer. With OpenMP and SVE vectors on a 48-core ARM A64FX node it runs 638× faster than the original, 326 s to 0.51 s. A CUDA version for an NVIDIA A100 computes each pair of atoms once without data races and reaches 140 billion pairs per second, 5.3× the best 128-core CPU. Profiling and models made before each test show where the time goes and where the GPU starts to win.",
+    "tech": ["C++", "OpenMP", "CUDA", "ARM SVE", "Slurm", "perf", "Nsight"],
+    "category": "HPC",
+    "year": "2026",
+    "githubUrl": "https://github.com/vitorhmina/molecular-dynamics-openmp-cuda"
+  },
+  {
+    "title": "OTT Overlay Streaming",
+    "description": "Live video over an overlay network, emulated in CORE. Python nodes build a multicast tree with their own routing protocol, choosing routes by hops or by measured delay, and stream MJPEG over UDP so each link carries a video only once.",
+    "tech": ["Python", "TCP", "UDP", "CORE", "Linux"],
+    "category": "Networks",
+    "year": "2026",
+    "githubUrl": "https://github.com/vitorhmina/ott-overlay-streaming"
+  },
+  {
+    "title": "Wine Reviews Pipeline",
+    "description": "Imports 130,000 wine reviews from CSV into PostgreSQL and moves them through RabbitMQ into a NestJS API, with retries, a dead-letter queue and imports that can safely run twice. A worker adds map coordinates with PostGIS, and REST, GraphQL and XML-RPC APIs feed three React apps, one of them a map.",
+    "tech": [
+      "Python",
+      "Go",
+      "NestJS",
+      "RabbitMQ",
+      "PostgreSQL",
+      "PostGIS",
+      "React",
+      "Docker"
+    ],
+    "category": "Web",
+    "year": "2024",
+    "githubUrl": "https://github.com/vitorhmina/wine-reviews-pipeline"
+  },
+  {
+    "title": "TaskMaster",
+    "description": "Project management app for Android. Managers split each project into tasks and assign people to them, and the team records its progress and the time spent. Every project shows its status, due date and how many tasks are done. The app runs on a REST API with a PostgreSQL database.",
+    "tech": [
+      "Kotlin",
+      "Retrofit",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL"
+    ],
+    "category": "Mobile",
+    "year": "2024",
+    "githubUrl": "https://github.com/vitorhmina/TaskMaster",
+    "liveUrl": "https://github.com/vitorhmina/TaskMaster/releases/latest",
+    "liveLabel": "Download"
+  },
+  {
+    "title": "PictuRAS",
+    "description": "Image and video editing platform that students at the University of Minho extend every year. My part: the video worker split into one service per processing stage, at-least-once delivery over RabbitMQ with fault-injection tests, recovery of interrupted processing, and editing that carries on in the background across page reloads.",
+    "tech": ["TypeScript", "Python", "RabbitMQ", "Docker"],
+    "category": "Web",
+    "year": "2026",
+    "githubUrl": "https://github.com/vitorhmina/picturas-27"
+  },
+  {
+    "title": "FileQuotaControl",
+    "description": "Web app where companies keep their files within a storage limit. Teams organise files with folders and tags, and share them through links that expire. Everyone can see how much space is used, uploads that would go over the limit are refused, and deleted files can be restored for 30 days.",
+    "tech": ["Groovy", "Grails", "Angular", "MariaDB", "Docker"],
+    "category": "Web",
+    "year": "2024",
+    "githubUrl": "https://github.com/vitorhmina/FileQuotaControl"
+  },
+  {
+    "title": "Pet Clinic",
+    "description": "Backend for a vet clinic, split into microservices. The clinic registers pets, books, reschedules and cancels appointments, and keeps each pet's diagnoses, treatments and medication. A vet can't be booked twice within 30 minutes, and owners get an email when an appointment is booked.",
+    "tech": [
+      "Java",
+      "Spring Boot",
+      "Kafka",
+      "Keycloak",
+      "MongoDB",
+      "MySQL",
+      "Docker"
+    ],
+    "category": "Backend",
+    "year": "2024",
+    "githubUrl": "https://github.com/vitorhmina/vet-clinic-microservices-spring"
+  }
+]

@@ -1,0 +1,563 @@
+/* ---------- Colours ---------- */
+:root {
+  --green: #12513f;
+  --page: #e5eae9;
+  --text: #10362b;
+  color-scheme: light;
+}
+.dark {
+  --green: #1a6650;
+  --page: #0a1612;
+  --text: #d8ede5;
+  color-scheme: dark;
+}
+
+body,
+.filled {
+  --bg: var(--page);
+  --ink: var(--text);
+  --muted: color-mix(in srgb, var(--ink) 80%, var(--bg));
+  background: var(--bg);
+  color: var(--ink);
+}
+/* Green areas with white text */
+.filled {
+  --bg: var(--green);
+  --ink: #fff;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  /* Height of the sticky header */
+  scroll-padding-top: 64px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font:
+    16px/1.6 var(--font-inter),
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.05;
+  text-wrap: balance;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+svg {
+  display: block;
+  flex: none;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+.button:hover {
+  transform: scale(1.06);
+}
+.button.solid,
+.button:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.button.solid:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transition: transform 0.2s;
+}
+.icon:hover {
+  transform: scale(1.15);
+}
+
+/* ---------- Header and footer ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding-inline: 40px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--ink);
+}
+header .name {
+  font-weight: 700;
+  font-size: 18px;
+}
+header nav {
+  display: flex;
+  gap: 32px;
+}
+header nav a {
+  position: relative;
+}
+header nav a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+header nav a:hover::after {
+  transform: none;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sun,
+.dark .moon,
+.menu-button,
+header .menu {
+  display: none;
+}
+.dark .sun {
+  display: block;
+}
+footer {
+  padding: 20px 40px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- First screen ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(32px, 9vh, 96px);
+  min-height: calc(100svh - 64px);
+  padding: 48px 40px clamp(56px, 11vh, 120px);
+  /* The cut corner */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 14vw),
+    calc(100% - 14vw) 100%,
+    0 100%
+  );
+}
+.hero > * {
+  position: relative;
+}
+.hero .lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lines line {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  opacity: 0.28;
+}
+h1 {
+  margin-left: -0.045em;
+  font-size: min(19.4vw, 46vh);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+  white-space: nowrap;
+}
+.lead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 40px;
+}
+.lead > div > p {
+  max-width: 48ch;
+  font-size: 18px;
+}
+.role {
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.social {
+  display: flex;
+  margin-left: -4px;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding: 96px 40px 0;
+}
+h2 {
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+}
+.about .text {
+  display: grid;
+  gap: 16px;
+  max-width: 40em;
+  font-size: 20px;
+}
+.technologies {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  font-size: clamp(18px, 1.7vw, 25px);
+  font-weight: 600;
+}
+.technologies li {
+  padding: 16px 20px;
+  background: var(--green);
+  color: #fff;
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+}
+
+/* ---------- Projects ---------- */
+.work-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+}
+/* A row of buttons where one is selected */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+}
+.choices button {
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  /* So neighbours share a border */
+  margin: 0 -1px -1px 0;
+  font-size: 15px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.choices button:hover {
+  background: color-mix(in srgb, var(--ink) 12%, var(--bg));
+}
+.choices [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.pages {
+  width: fit-content;
+  margin: 32px auto 0;
+}
+.choices.pages button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+.pages button:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+/* clip-path would cut a normal border at the corner, so the card has the
+   border colour and ::before covers the inside */
+.card {
+  --cut: 34px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 40px 28px 28px;
+  background: var(--ink);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    0 100%
+  );
+  transition: clip-path 0.35s;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: var(--bg);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut) + 1px) 0,
+    100% calc(var(--cut) - 1px),
+    100% 100%,
+    0 100%
+  );
+  transition: clip-path 0.35s;
+}
+@media (hover: hover) {
+  .card:hover {
+    --cut: 56px;
+  }
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.card h3 {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.card-head span {
+  flex: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+.card p {
+  max-width: 68ch;
+  margin: 14px 0 18px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.card .buttons {
+  /* Keeps the buttons level in cards next to each other */
+  margin-top: auto;
+  padding-top: 20px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tags li {
+  padding: 5px 10px;
+  background: var(--green);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* ---------- Experience and education ---------- */
+.timelines {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+.timelines h2 {
+  margin-bottom: 40px;
+}
+.entry {
+  border-top: 2px solid var(--ink);
+  padding: 18px 0 40px;
+}
+.entry h3 {
+  margin: 6px 0;
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.entry span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.entry p {
+  margin-top: 12px;
+}
+
+/* ---------- Contact ---------- */
+.contact {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 48px;
+  align-items: end;
+  margin-top: 72px;
+  padding-block: 14vw 88px;
+  clip-path: polygon(14vw 0, 100% 0, 100% 100%, 0 100%, 0 14vw);
+}
+.contact h2 {
+  font-size: clamp(48px, 9vw, 150px);
+  line-height: 0.9;
+}
+.contact p {
+  margin-bottom: 24px;
+  font-size: 19px;
+}
+/* The buttons stack here, so give them the same width */
+@media (max-width: 940px) {
+  .contact .buttons {
+    display: grid;
+    width: fit-content;
+  }
+}
+
+/* ---------- Tablets held upright ---------- */
+@media (min-width: 801px) and (orientation: portrait) {
+  .hero {
+    justify-content: center;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 800px) {
+  header,
+  footer {
+    padding-inline: 20px;
+  }
+  header nav {
+    display: none;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .menu-button {
+    display: inline-grid;
+  }
+  header .menu {
+    display: grid;
+    gap: 0;
+    position: absolute;
+    inset: 100% 0 auto;
+    background: var(--green);
+    color: #fff;
+  }
+  .menu a {
+    padding: 15px 20px;
+    border-top: 1px solid rgb(255 255 255 / 35%);
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .menu a::after {
+    display: none;
+  }
+
+  .hero {
+    justify-content: space-between;
+    gap: 40px;
+    min-height: calc(92svh - 64px);
+    padding: 40px 20px 92px;
+  }
+  h1 {
+    width: min-content;
+    font-size: 35vw;
+    line-height: 0.82;
+    white-space: normal;
+  }
+  .section {
+    padding: 64px 20px 0;
+  }
+  .lead,
+  .about,
+  .timelines,
+  .contact,
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .technologies {
+    grid-template-columns: 1fr 1fr;
+  }
+  .card {
+    padding: 22px 20px;
+  }
+  .card-head {
+    /* Clear of the cut corner */
+    padding-right: 20px;
+  }
+  .contact {
+    margin-top: 48px;
+    padding-block: 20vw 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
